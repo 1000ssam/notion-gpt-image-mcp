@@ -1,0 +1,42 @@
+{
+  "name": "notion-gpt-image-mcp",
+  "version": "0.1.0",
+  "description": "노션 Custom Agent에서 OpenAI gpt-image-2로 이미지를 만들어 페이지에 바로 넣는 MCP 서버",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "cloudflare": {
+    "label": "Notion × GPT Image 2",
+    "products": ["Workers", "Durable Objects", "R2"],
+    "bindings": {
+      "OPENAI_API_KEY": {
+        "description": "OpenAI API 키. platform.openai.com/api-keys 에서 발급하고, 결제수단과 사용량 한도를 먼저 설정하세요."
+      },
+      "MCP_TOKEN": {
+        "description": "이 서버의 접속 비밀번호. 직접 정해서 넣고, 노션 연결 설정에 같은 값을 입력합니다. 길고 임의의 문자열로 만드세요."
+      },
+      "NOTION_API_KEY": {
+        "description": "노션 통합 토큰(ntn_...). 이미지를 노션 페이지에 직접 넣을 때만 필요합니다. 아니면 비워두세요."
+      },
+      "IMAGES": {
+        "description": "생성한 이미지를 보관하는 저장소. 자동으로 만들어집니다."
+      }
+    }
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260726.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.114.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "agents": "^0.19.0",
+    "zod": "^4.4.3"
+  }
+}

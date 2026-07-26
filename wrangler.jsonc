@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "notion-gpt-image-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "MCP_OBJECT", "class_name": "ImageMcp" },
+      { "name": "IMAGE_JOB", "class_name": "ImageJob" }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ImageMcp", "ImageJob"]
+    }
+  ],
+
+  // Optional. Removing this binding is supported: images then go out inline and
+  // via Notion page insertion, and background jobs start requiring a page_id.
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "notion-gpt-image-mcp-images"
+    }
+  ],
+
+  "vars": {
+    // Leave empty. The Worker records its own origin on the first request and
+    // builds image URLs from that, so this never needs filling in after a
+    // deploy. Set it only for a custom domain, where it wins over detection.
+    "PUBLIC_BASE_URL": "",
+    "NOTION_VERSION": "2026-03-11",
+    // Phase 1 of the rollout only. Flip to "false" (or delete) before sharing the URL.
+    "ALLOW_UNAUTHENTICATED": "false",
+    // Diagnostic: logs incoming header NAMES (never values) on /mcp. Answered its
+    // question — Notion's custom MCP connection UI accepts a single token and no
+    // custom headers, so a client cannot pass its own credentials. Left in place
+    // because it is the only way to see what a client actually sends.
+    "LOG_HEADERS": "false"
+  }
+
+  // Secrets (set with `wrangler secret put <NAME>`, never in this file):
+  //   OPENAI_API_KEY  - required
+  //   MCP_TOKEN       - required unless ALLOW_UNAUTHENTICATED=true
+  //   NOTION_API_KEY  - required for page insertion
+}
