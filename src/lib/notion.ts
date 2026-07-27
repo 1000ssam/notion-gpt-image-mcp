@@ -65,7 +65,7 @@ export interface PageCandidate {
 }
 
 /**
- * Fallback for when the Custom Agent does not hand us a page id: let the model
+ * Fallback for when Notion AI does not hand us a page id: let the model
  * search the workspace by title and pick one. Only pages shared with this
  * integration are visible.
  */

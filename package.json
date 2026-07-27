@@ -1,7 +1,7 @@
 {
   "name": "notion-gpt-image-mcp",
   "version": "0.1.0",
-  "description": "노션 Custom Agent에서 OpenAI gpt-image-2로 이미지를 만들어 페이지에 바로 넣는 MCP 서버",
+  "description": "노션 AI에서 OpenAI gpt-image-2로 이미지를 만들어 페이지에 바로 넣는 MCP 서버",
   "license": "MIT",
   "private": true,
   "type": "module",

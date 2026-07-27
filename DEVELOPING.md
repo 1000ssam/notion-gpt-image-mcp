@@ -1,6 +1,6 @@
 # notion-gpt-image-mcp — 개발자 문서
 
-Remote MCP server that lets a Notion Custom Agent generate images with OpenAI
+Remote MCP server that lets Notion AI generate images with OpenAI
 `gpt-image-2` and insert them into a Notion page.
 
 Cloudflare Worker + Agents SDK (Streamable HTTP) + R2 + Durable Objects.
@@ -50,9 +50,9 @@ job id, so a retried alarm can never bill a second generation.
 a Notion failure is reported as `page_error` alongside a working `image_url`
 rather than failing the whole call.
 
-**`page_id` has a fallback.** It is not verified that a Notion Custom Agent will
-hand a tool the id of the page the user is looking at. `find_page(query)` lets
-the agent search for it instead. `page_id` also accepts a full Notion URL.
+**`page_id` has a fallback.** It is not verified that Notion AI will hand a tool
+the id of the page the user is looking at. `find_page(query)` lets the model
+search for it instead. `page_id` also accepts a full Notion URL.
 
 ## Tools
 
